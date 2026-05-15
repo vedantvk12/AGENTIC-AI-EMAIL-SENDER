@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Agent // Command Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">Email Agent</h1>
+                <button id="new-chat-btn" class="action-btn">
+                    <i class="ph-plus-circle"></i>
+                    <span>New Chat</span>
+                </button>
+            </div>
+            <div class="history-log">
+                <p class="history-title">Session History</p>
+                <div id="history-items"></div>
+            </div>
+            <div class="sidebar-footer">
+                <span class="status-light online"></span> Online
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <div id="chat-window">
+                </div>
+            
+            <footer class="command-input-area">
+                <form id="command-form" class="command-form">
+                    <input id="command-input" placeholder="Type 'start agent' or select a number..." required autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <i class="ph-paper-plane-right"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

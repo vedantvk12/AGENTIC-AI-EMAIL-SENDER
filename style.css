@@ -1,0 +1,112 @@
+/* --- Global Styles & "Holographic HUD" Theme --- */
+:root {
+    --bg-primary: #0D0C1D; --bg-glass: rgba(12, 12, 30, 0.7);
+    --text-primary: #EAEAEA; --text-secondary: #9E9E9E;
+    --accent-primary: #00DFFF; --accent-secondary: #AF00FF;
+    --glow-color: rgba(0, 223, 255, 0.4); --border-color: rgba(0, 223, 255, 0.25);
+    --font-display: 'Orbitron', sans-serif; --font-mono: 'Roboto Mono', monospace;
+    --border-radius: 10px; --transition-speed: 0.3s;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: var(--font-mono); background-color: var(--bg-primary); color: var(--text-primary);
+    overflow: hidden;
+    background-image: 
+        linear-gradient(rgba(0, 223, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 223, 255, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px; animation: background-pan 60s linear infinite;
+}
+@keyframes background-pan { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+
+/* --- Main App Layout --- */
+.app-container { display: flex; height: 100vh; padding: 1rem; gap: 1rem; }
+.sidebar, .chat-area {
+    background: var(--bg-glass); backdrop-filter: blur(12px); border: 1px solid var(--border-color);
+    border-radius: var(--border-radius); display: flex; flex-direction: column;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), inset 0 0 10px var(--border-color);
+    animation: fadeIn 1s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.sidebar { width: 300px; padding: 1.5rem; }
+.chat-area { flex: 1; overflow: hidden; }
+
+/* --- Sidebar --- */
+.sidebar-header { margin-bottom: 2rem; }
+.sidebar-title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--accent-primary); text-shadow: 0 0 10px var(--glow-color); }
+.action-btn { width: 100%; padding: 0.85rem; background: transparent; color: var(--accent-primary); border: 1px solid var(--accent-primary); box-shadow: inset 0 0 10px var(--glow-color); border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all var(--transition-speed) ease; }
+.action-btn:hover { background: var(--glow-color); color: white; box-shadow: 0 0 20px var(--glow-color); transform: translateY(-2px); }
+.history-log { flex: 1; overflow-y: auto; }
+.history-title { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; }
+
+/* --- THIS IS THE NEW/MODIFIED CODE --- */
+#history-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* Adds spacing between history items */
+}
+.history-item {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 223, 255, 0.05); /* Faint blue background */
+    border: 1px solid var(--border-color); /* Glowing border */
+    border-radius: 8px;
+    color: var(--text-secondary); /* Dimmed text color */
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    
+    /* Handles long chat titles */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.history-item:hover {
+    background: var(--glow-color);
+    color: var(--text-primary); /* Brighten text on hover */
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+/* --- END OF NEW CODE --- */
+
+.sidebar-footer { padding-top: 1rem; border-top: 1px solid var(--border-color); color: var(--text-secondary); display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+.status-light { width: 10px; height: 10px; border-radius: 50%; background-color: #00ff89; box-shadow: 0 0 12px #00ff89, inset 0 0 4px #00ff89; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.9); } }
+
+/* --- Main Chat Window --- */
+#chat-window { flex: 1; padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; }
+.chat-message { display: flex; max-width: 80%; animation: slideIn 0.5s ease-out forwards; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.chat-message.ai { align-self: flex-start; }
+.chat-message.user { align-self: flex-end; }
+
+.message-content { padding: 1rem 1.5rem; border-radius: var(--border-radius); line-height: 1.7; word-break: break-word; }
+.chat-message.ai .message-content {
+    background: rgba(0, 223, 255, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 0 var(--border-radius) var(--border-radius) var(--border-radius);
+    /* THIS IS THE PERMANENT FIX FOR CONGESTED TEXT */
+    white-space: pre-wrap;
+}
+.chat-message.user .message-content {
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+    border-radius: var(--border-radius) 0 var(--border-radius) var(--border-radius);
+}
+.message-content h2 { font-family: var(--font-display); margin-bottom: 0.5rem; }
+
+/* --- Command Input Area --- */
+.command-input-area { padding: 1.5rem; border-top: 1px solid var(--border-color); background: rgba(10, 10, 26, 0.7); }
+.command-form { display: flex; align-items: center; gap: 1rem; }
+#command-input { flex: 1; background: var(--bg-glass); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 1rem; font-family: var(--font-mono); padding: 1rem; outline: none; transition: all var(--transition-speed) ease; }
+#command-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 20px var(--glow-color); }
+.send-btn { width: 54px; height: 54px; background: transparent; color: var(--accent-primary); border: 1px solid var(--accent-primary); border-radius: 8px; cursor: pointer; font-size: 1.5rem; display: flex; justify-content: center; align-items: center; transition: all var(--transition-speed) ease; flex-shrink: 0; }
+.send-btn:hover { background: var(--glow-color); color: white; transform: scale(1.1); box-shadow: 0 0 25px var(--glow-color); }
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 223, 255, 0.2); border-radius: 4px; border: 1px solid var(--border-color); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }

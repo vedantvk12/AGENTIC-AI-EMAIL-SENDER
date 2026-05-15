@@ -1,0 +1,11 @@
+# Google API Libraries
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+
+# LLM Library for Gemini
+google-generativeai
+
+# Helper Libraries
+python-dotenv
+pandas
